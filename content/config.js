@@ -5,7 +5,7 @@
 window.SITE_CONFIG = {
   // Official project name: edit here once it is decided. The page title follows it.
   projectName: { zh: 'Cruise Ship Evacuation', en: 'Cruise Ship Evacuation' },
-  projectNameNote: { zh: '暂定名', en: 'Working title' },
+  projectNameNote: { zh: '', en: '' },   // optional tag after the title (e.g. 暂定名); empty = hidden
 
   author: {
     name: { zh: '刘曜铭', en: 'Yaoming Liu' },
