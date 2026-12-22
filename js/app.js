@@ -7,7 +7,7 @@ const C = window.SITE_CONFIG, S = window.SITE_CONTENT, M = window.TB_MAP;
 const LS_KEY = 'cse_portfolio_lang';
 let lang = (function () {
   try { const v = localStorage.getItem(LS_KEY); if (v === 'zh' || v === 'en') return v; } catch (e) {}
-  return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  return 'zh';   // default Chinese; the EN button switches and is remembered
 })();
 
 /* ---------- helpers ---------- */

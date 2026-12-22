@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
 
   // Contact details: entries left empty are hidden automatically.
   contact: {
-    email: '',        // e.g. 'name@example.com'
+    email: 'lym20051111@gmail.com',
     linkedin: '',     // full URL
     resume: '',       // e.g. 'assets/resume.pdf'
     artstation: '',
