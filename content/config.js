@@ -53,7 +53,7 @@ window.SITE_CONFIG = {
       { t: 466, zh: '高压下的地标', en: 'Landmark Under Pressure' },
       { t: 532, zh: '同一空间，两种用法', en: 'One Space, Two Readings' },
       { t: 563, zh: '综合考核', en: 'The Combination Exam' },
-      { t: 720, zh: '闭合循环', en: 'Closing the Loops' },
+      { t: 758, zh: '闭合循环', en: 'Closing the Loops' },
       { t: 791, zh: '节奏放缓', en: 'Release' },
       { t: 849, zh: '抵达终点', en: 'Arrival' }
     ]
