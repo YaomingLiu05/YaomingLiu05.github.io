@@ -587,9 +587,10 @@ function renderNav() {
   $('#brandName').textContent = tr(C.author.name);
   $('#brandProj').textContent = tr(C.projectName) + pick(' · 关卡设计案例', ' · Level Design Case Study');
   const lb = $('#langBtn'); lb.textContent = tr(U.langSwitch); lb.setAttribute('aria-label', tr(U.langSwitchLabel));
+  $('#projLink').innerHTML = pick('占线', 'Line Busy') + ' <span aria-hidden="true">→</span>'; $('#projLink').setAttribute('aria-label', pick('另一个作品：《占线》', 'Another project: Line Busy'));
   document.title = tr(C.projectName) + ' · ' + pick('关卡设计案例 · ', 'Level Design Case Study · ') + tr(C.author.name);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  $('#foot').innerHTML = `<div class="wrap"><span>© ${esc(C.year)} ${esc(tr(C.author.name))} · ${esc(tr(U.footer))}</span><a href="#playthrough">${esc(tr(U.backTop))} ↑</a></div>`;
+  $('#foot').innerHTML = `<a class="next-proj" href="zhanxian/"><img src="zhanxian/assets/band.webp" width="1600" height="600" loading="lazy" alt="${pick('占线', 'Line Busy')}"><span class="np-t"><small>${pick('另一个作品', 'Another project')}</small><b>${pick('《占线》箱庭生存恐怖关卡', 'Line Busy, an interconnected survival horror level')}</b></span></a><div class="wrap"><span>© ${esc(C.year)} ${esc(tr(C.author.name))} · ${esc(tr(U.footer))}</span><a href="#playthrough">${esc(tr(U.backTop))} ↑</a></div>`;
 }
 function render() {
   renderNav();

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>占线 · 箱庭生存恐怖关卡 · 刘曜铭</title>
+<meta name="description" content="《占线》：发生在一栋县城邮电局里的箱庭生存恐怖关卡。铃在哪儿响，它就去哪儿。Unreal Engine 5.8，关卡设计作品。">
+<meta name="theme-color" content="#10201a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="占线 · 箱庭生存恐怖关卡">
+<meta property="og:description" content="铃在哪儿响，它就去哪儿。Unreal Engine 5.8 关卡设计作品。">
+<meta property="og:image" content="https://yaomingliu05.github.io/zhanxian/assets/og.jpg">
+<meta property="og:url" content="https://yaomingliu05.github.io/zhanxian/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/sign/ext_101.webp" type="image/webp">
+<script>try{var l=localStorage.getItem('cse_portfolio_lang');if(l==='en'){document.documentElement.dataset.lang='en';document.documentElement.lang='en'}}catch(e){}</script>
+<link rel="preload" as="font" type="font/woff" href="assets/font/zx-song.woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261229b">
+</head>
+<body>
+<a class="skip" href="#main"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
+
+<header class="top" id="top">
+  <a class="who" href="../"><span lang="zh-CN">刘曜铭</span><span lang="en">Yaoming Liu</span></a>
+  <nav class="proj" aria-label="Projects">
+    <a href="./" aria-current="page"><span lang="zh-CN">占线</span><span lang="en">Line Busy</span></a>
+    <a href="../"><span class="wide">Cruise Ship Evacuation</span><span class="slim">Cruise Ship</span></a>
+  </nav>
+  <button type="button" id="snd" class="tb" aria-pressed="false"><span lang="zh-CN">铃声 关</span><span lang="en">Bell off</span></button>
+  <button type="button" id="lang" class="tb">EN</button>
+</header>
+
+<nav class="board" id="board" aria-label="Sections"></nav>
+
+<main id="main" tabindex="-1">
+
+<!-- 首屏 -->
+<section class="hero" id="hero">
+  <h1 class="vh"><span lang="zh-CN">占线</span><span lang="en">Line Busy (占线)</span></h1>
+  <div class="stage" id="stage" aria-hidden="true">
+    <img class="lay bg" src="assets/hero/bg.webp" srcset="assets/hero/bg_1600.webp 1600w, assets/hero/bg.webp 2560w" sizes="max(100vw, 178vh)" alt="" fetchpriority="high">
+    <div class="lay lamp"></div>
+    <img class="lay tt" src="assets/hero/title.webp" alt="">
+    <img class="lay pp" src="assets/hero/people.webp" srcset="assets/hero/people_1600.webp 1600w, assets/hero/people.webp 2560w" sizes="max(100vw, 178vh)" alt="">
+  </div>
+  <img class="tt-m" src="assets/hero/title_m.webp" alt="" aria-hidden="true">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-t">
+    <div>
+      <p class="en-name" lang="en">Line Busy</p>
+      <p class="tag"><span lang="zh-CN">铃在哪儿响，它就去哪儿。</span><span lang="en">Where it rings, it goes.</span></p>
+      <p class="meta"><span lang="zh-CN">箱庭生存恐怖　第三人称　单人　Unreal Engine 5.8</span><span lang="en">Interconnected survival horror · third person · single player · Unreal Engine 5.8</span></p>
+    </div>
+    <div class="cta">
+      <a class="btn red" href="#s101" id="heroPlay"><i class="tri" aria-hidden="true"></i><span lang="zh-CN">游玩视频</span><span lang="en">Playthrough</span></a>
+      <a class="btn" href="#s118"><span lang="zh-CN">看平面图</span><span lang="en">Floor plan</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 故事 -->
+<section class="story">
+  <div class="wrap story-g">
+    <img class="cal" src="assets/sign/calendar.webp" width="420" height="600" alt="日历：十月十九日，星期一" loading="lazy">
+    <div class="story-t">
+      <p><span lang="zh-CN">1987 年秋，雾岭县因水库险情全县撤离。三天后，车队接到从县里打来的电话，说可以回家了。</span><span lang="en">Autumn 1987. A failing reservoir empties Wuling County overnight. Three days later the convoys get a call from town: it is safe to come home.</span></p>
+      <p><span lang="zh-CN">那声音是话务员林织的。可那天夜里，她在车上。她被派回邮电局，关掉总机。</span><span lang="en">The voice is Lin Zhi’s, the switchboard operator. But that night she was on the bus. She is sent back to the post office to shut the exchange down.</span></p>
+      <dl class="facts">
+        <div><dt><span lang="zh-CN">处空间，两层楼</span><span lang="en">spaces on two floors</span></dt><dd>17</dd></div>
+        <div><dt><span lang="zh-CN">个口子，24 个靠解谜或钥匙打开</span><span lang="en">openings, 24 opened by puzzles or keys</span></dt><dd>30</dd></div>
+        <div><dt><span lang="zh-CN">段流程</span><span lang="en">acts</span></dt><dd>3</dd></div>
+        <div><dt><span lang="zh-CN">种结局</span><span lang="en">endings</span></dt><dd>2</dd></div>
+      </dl>
+    </div>
+    <img class="note" src="assets/sign/no_me.webp" width="380" height="244" alt="纸条：这不是我的字。那天夜里我在车上。" loading="lazy">
+  </div>
+</section>
+
+<!-- 101 视频 -->
+<section class="sec s-wall" id="s101" data-ext="101">
+  <div class="wrap">
+    <header class="sh"><img src="assets/sign/ext_101.webp" width="240" height="150" alt="101"><div>
+      <h2><span lang="zh-CN">游玩视频</span><span lang="en">Playthrough</span></h2>
+      <p><span lang="zh-CN">15 分 16 秒，从传达室打到门外的电话亭。录制时跳过了解谜的思考过程，直接给出解法。</span><span lang="en">15:16, from the gatehouse to the phone booth outside. The thinking time in the puzzles is skipped; solutions are given straight away.</span></p></div></header>
+    <div class="frame"><div class="screen" id="screen"></div><i></i><i></i><i></i><i></i></div>
+    <p class="vlink" id="vlink" hidden></p>
+    <div class="chaps" id="chaps" tabindex="0" role="group" aria-label="Chapters"></div>
+  </div>
+</section>
+
+<!-- 112 规则 -->
+<section class="sec s-mint" id="s112" data-ext="112">
+  <div class="wrap">
+    <header class="sh"><img src="assets/sign/ext_112.webp" width="240" height="150" alt="112"><div>
+      <h2><span lang="zh-CN">全关只有一条规则</span><span lang="en">One rule for the whole level</span></h2>
+      <p><span lang="zh-CN">楼里有一个接线员。它听见铃就去接，接完把听筒搁在一边，那部电话从此占线，要亲手挂好才能再用。玩家杀不掉它，只能安排它去哪儿。</span><span lang="en">The building has one Operator. It answers any phone that rings, then leaves the receiver off the hook. That line stays busy until you hang it up yourself. You cannot kill it. You can only decide where it goes.</span></p></div></header>
+    <div class="console">
+      <img class="plate" src="assets/sign/con_title.webp" width="612" height="74" alt="雾岭县邮电局　人工长途台" loading="lazy">
+      <div class="maps" id="ruleMap"></div>
+      <p class="status" id="ruleMsg" role="status"></p>
+      <div class="keys" id="keys"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 115 教学 -->
+<section class="sec s-blue" id="s115" data-ext="115">
+  <div class="wrap">
+    <header class="sh"><img src="assets/sign/ext_115.webp" width="240" height="150" alt="115"><div>
+      <h2><span lang="zh-CN">同一条规则，换六种处境</span><span lang="en">Same rule, six situations</span></h2>
+      <p><span lang="zh-CN">先看见，再安全地试，然后才用。后面每一段换的是处境，不是数量。</span><span lang="en">See it, try it safely, then need it. Each return changes the situation, not the quantity.</span></p></div></header>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<!-- 118 路线 -->
+<section class="sec s-desk" id="s118" data-ext="118">
+  <div class="wrap wide-w">
+    <header class="sh"><img src="assets/sign/ext_118.webp" width="163" height="102" alt="118"><div>
+      <h2><span lang="zh-CN">三次从大厅出发，走不同的路回来</span><span lang="en">Three trips out of the hall, three ways back</span></h2>
+      <p><span lang="zh-CN">按播放，看视频这一局怎样把楼一处一处走通。路线、开门、响铃和开枪都取自这一局的运行记录。</span><span lang="en">Press play to watch the recorded run open the building up. Route, doors, rings and shots come from that run’s own log.</span></p></div></header>
+    <div class="maps sheet" id="runMap"></div>
+    <div class="tape">
+      <div class="tape-h">
+        <button type="button" class="btn red sm" id="runPlay" aria-pressed="false"></button>
+        <output id="runRead"></output>
+        <button type="button" class="btn sm ink" id="runSee" hidden></button>
+      </div>
+      <div class="lanes" id="lanes" tabindex="0" role="slider" aria-label="时间 / Time" aria-valuemin="0" aria-valuemax="916" aria-valuenow="0"></div>
+      <details class="tbl"><summary><span lang="zh-CN">列表</span><span lang="en">As a table</span></summary><div id="runTable"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 119 谜题 -->
+<section class="sec s-tiles" id="s119" data-ext="119">
+  <div class="tiles-h"><div class="wrap">
+    <header class="sh"><img src="assets/sign/ext_119.webp" width="192" height="120" alt="119"><div>
+      <h2><span lang="zh-CN">每解一道谜，楼里就多一条路</span><span lang="en">Every puzzle solved opens a way through</span></h2>
+      <p><span lang="zh-CN">谜题的奖励不只是钥匙，还有通路。走过一次的门从里侧拔掉插销，以后一直通。</span><span lang="en">The reward is not only a key but a route. Once you unbolt a door from the far side, it stays open.</span></p></div></header>
+  </div></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="rooms"><div class="strip" id="strip" tabindex="0"></div><button type="button" class="pg l" data-d="-1" aria-label="←"></button><button type="button" class="pg r" data-d="1" aria-label="→"></button></div>
+</section>
+
+<!-- 126 角色 -->
+<section class="sec s-cast" id="s126" data-ext="126">
+  <article class="who-c c-lin">
+    <header class="sh"><img src="assets/sign/ext_126.webp" width="163" height="102" alt="126"><div><h2><span lang="zh-CN">楼里的人</span><span lang="en">Who is in the building</span></h2></div></header>
+    <h3><span lang="zh-CN">林织</span><span lang="en">Lin Zhi</span></h3>
+    <img class="fig" src="assets/char/lin.webp" alt="" loading="lazy">
+    <p><span lang="zh-CN">话务员，玩家角色。撤离那夜她在车上，却有人用她的声音叫车队回家。</span><span lang="en">Switchboard operator, the player character. She was on the bus that night, yet someone is calling the convoys home in her voice.</span></p>
+  </article>
+  <article class="who-c c-op">
+    <h3><span lang="zh-CN">接线员</span><span lang="en">The Operator</span></h3>
+    <img class="fig" src="assets/char/op.webp" alt="" loading="lazy">
+    <p><span lang="zh-CN">生前的工作就是应答，现在也只做这件事。看得见人，打不死。追起来比走快，比跑慢，听见铃就转身。</span><span lang="en">Answering calls was the job, and it is all that is left. It sees you and cannot be killed. In pursuit it is faster than a walk and slower than a run, and it turns away when a phone rings.</span></p>
+  </article>
+  <article class="who-c c-li">
+    <h3><span lang="zh-CN">听客</span><span lang="en">The Listeners</span></h3>
+    <div class="figs"><img class="fig" src="assets/char/li3.webp" alt="" loading="lazy"><img class="fig" src="assets/char/li1.webp" alt="" loading="lazy"><img class="fig" src="assets/char/li2.webp" alt="" loading="lazy"></div>
+    <p><span lang="zh-CN">信了假电话先回来的人。看不见，只认声音。放轻脚步绕过去，用铃声和收音机引开，或者开枪。</span><span lang="en">People who believed the call and came back early. Blind, they follow sound. Slip past quietly, draw them off with a bell or a radio, or shoot.</span></p>
+  </article>
+</section>
+
+<!-- 211 制作 -->
+<section class="sec s-yard" id="s211" data-ext="211">
+  <div class="rain" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sh"><img src="assets/sign/ext_211.webp" width="163" height="102" alt="211"><div><h2><span lang="zh-CN">设计依据与制作</span><span lang="en">References and making</span></h2></div></header>
+    <div class="desk2">
+      <article class="paper">
+        <h3><span lang="zh-CN">参考了什么，用在哪里</span><span lang="en">What was studied, where it went</span></h3>
+        <dl class="refs">
+          <div><dt><span lang="zh-CN">《生化危机 2 重制版》</span><span lang="en">Resident Evil 2 (remake)</span></dt><dd><span lang="zh-CN">大厅是环形路线的核心，每次回来都能喘口气</span><span lang="en">The hall as the hub of every loop and the place to breathe</span></dd></div>
+          <div><dt><span lang="zh-CN">《生化危机 9》疗养院</span><span lang="en">Resident Evil Requiem, the care center</span></dt><dd><span lang="zh-CN">先带着走完一翼再放开，旧的单向门变成捷径</span><span lang="en">Guide through one wing, then open up; one-way doors become shortcuts</span></dd></div>
+          <div><dt><span lang="zh-CN">《生化危机 3》《村庄》的地图</span><span lang="en">Maps in Resident Evil 3 and Village</span></dt><dd><span lang="zh-CN">没弄完是红，查完是蓝，锁着的门写明是什么锁</span><span lang="en">Red for unfinished, blue for cleared, locked doors name their lock</span></dd></div>
+          <div><dt><span lang="zh-CN">《异形：隔离》</span><span lang="en">Alien: Isolation</span></dt><dd><span lang="zh-CN">追踪者的行为随进度变化，不因玩家死亡变化</span><span lang="en">The stalker changes with progress, not with player deaths</span></dd></div>
+          <div><dt><span lang="zh-CN">任天堂的起承转合</span><span lang="en">Nintendo’s four-step structure</span></dt><dd><span lang="zh-CN">看见、安全地试、用、换一种用法</span><span lang="en">See it, try it safely, use it, twist it</span></dd></div>
+        </dl>
+        <h3><span lang="zh-CN">分工</span><span lang="en">Who did what</span></h3>
+        <dl class="refs">
+          <div><dt><span lang="zh-CN">我负责</span><span lang="en">Me</span></dt><dd><span lang="zh-CN">设计方向与要求、方案取舍、多轮整关试玩与问题判断、逐版验收、视频录制</span><span lang="en">Direction and requirements, choosing between proposals, repeated full playthroughs and diagnosis, sign-off on every version, video capture</span></dd></div>
+          <div><dt><span lang="zh-CN">AI 工具辅助</span><span lang="en">AI-assisted</span></dt><dd><span lang="zh-CN">Claude Code：方案与文档起草、C++ 程序、模型和贴图脚本、场景搭建、自动试玩、视频剪辑与本页制作</span><span lang="en">Claude Code: drafting proposals and documents, C++ code, scripted models and textures, scene assembly, automated test runs, video editing and this page</span></dd></div>
+          <div><dt><span lang="zh-CN">引擎自带</span><span lang="en">From the engine</span></dt><dd><span lang="zh-CN">角色人偶和基础动作，衣服与道具另做；声音为程序合成</span><span lang="en">Base mannequins and animations, with clothing and props made for the level; sound is synthesised</span></dd></div>
+        </dl>
+      </article>
+      <address class="env" id="env"></address>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="assets/sign/banner.webp" width="1600" height="209" alt="雾岭县邮电局" loading="lazy">
+  <div class="wrap foot-g">
+    <a class="other" href="../"><span class="lab"><span lang="zh-CN">另一个作品</span><span lang="en">Other project</span></span><b>Cruise Ship Evacuation</b></a>
+    <p id="copy"></p>
+    <a class="up" href="#hero"><span lang="zh-CN">回到开头 ↑</span><span lang="en">Back to top ↑</span></a>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="../content/config.js?v=20261229b"></script>
+<script src="config.js?v=20261229b"></script>
+<script src="data.js?v=20261229b"></script>
+<script src="app.js?v=20261229b"></script>
+</body>
+</html>
