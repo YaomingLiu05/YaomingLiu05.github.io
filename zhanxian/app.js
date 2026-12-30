@@ -1,4 +1,4 @@
-/* 《占线》页面脚本。没有外部库。视频链接在 config.js，走位数据在 data.js。 */
+/* 《占线》页面脚本。视频地址在 config.js；只有浏览器不能直接播分段视频时才会去取 hls.js，走位数据在 data.js。 */
 (function () {
 'use strict';
 const RUN = window.ZX_RUN, SITE = window.SITE_CONFIG || {}, root = document.documentElement;
@@ -53,31 +53,73 @@ const VID = (function (raw) {
   if (av) return { q: 'aid=' + av[1], page: p, link: 'https://www.bilibili.com/video/av' + av[1] + '/' };
   return url ? { link: url[0] } : null;   // 认不出编号的链接（如 b23.tv 短链）：点封面直接去 B 站看
 })(window.ZX_VIDEO);
+// 两个播放源：网站自带的 1080P（分段视频）和 B 站。B 站的外链播放器对没登录的人只给 360P，所以默认用自带的
+const FILE = String(window.ZX_FILE || '').trim(), HLS_JS = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.20/hls.min.js', READY = !!(FILE || VID);
+let from = FILE ? 'file' : 'bili', lastT = 0, want = 0, hls = null, note = '', slowTm = 0, deadTm = 0;
 let chapNow = -1, playing = false;
 const chapImg = i => 'assets/chap/' + String(i).padStart(2, '0') + '.webp';
 function drawScreen() {
   const c = CHAPS[chapNow] || [0, '从传达室到门外的电话亭', 'From the gatehouse to the phone outside'], still = `<img class="still" src="${chapNow < 0 ? 'assets/pic/hall2.webp' : chapImg(chapNow).replace('chap/', 'chap/l/')}" alt="">`;
   const cap = `<div class="cap"><b>${chapNow < 0 ? '15:16' : mmss(c[0])}</b><span>${esc(L(c[1], c[2]))}</span></div>`;
-  $('#screen').innerHTML = VID ? `<button type="button" class="cover" aria-label="${L('播放视频', 'Play video')}">${still}${cap}<span class="play-c" aria-hidden="true"><i class="tri"></i></span></button>`
+  $('#screen').innerHTML = READY ? `<button type="button" class="cover" aria-label="${L('播放视频', 'Play video')}">${still}${cap}<span class="play-c" aria-hidden="true"><i class="tri"></i></span></button>`
     : still + cap + `<div class="soon">${L('完整视频即将上线', 'Full video coming soon')}</div>`;
   const b = $('#screen .cover'); if (b) b.onclick = () => playAt(c[0]);
 }
 function playAt(t) {
-  if (!VID) return; t = Math.max(0, Math.floor(t));
+  if (!READY) return; t = Math.max(0, Math.floor(t)); lastT = t;
+  if (from === 'file') { playing = true; playFile(t); return; }
   if (!VID.q) { window.open(VID.link, '_blank', 'noopener'); return; }
-  playing = true;
+  playing = true; dropFile();
   $('#screen').innerHTML = `<iframe src="https://player.bilibili.com/player.html?isOutside=true&${VID.q}&p=${VID.page}&high_quality=1&danmaku=0&autoplay=1${t ? '&t=' + t : ''}" title="${L('《占线》游玩视频', 'Line Busy playthrough')}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>`;
+}
+function dropFile() { clearTimeout(slowTm); clearTimeout(deadTm); const v = $('#zxv'); if (v) { v.onerror = null; v.pause(); } if (hls) { hls.destroy(); hls = null; } }
+function playFile(t) {
+  want = t; let v = $('#zxv');
+  if (v) { if (v.readyState) v.currentTime = t; v.play().catch(() => {}); return; }
+  $('#screen').innerHTML = `<video id="zxv" controls playsinline preload="auto" poster="${chapNow < 0 ? 'assets/pic/hall2.webp' : chapImg(chapNow).replace('chap/', 'chap/l/')}" aria-label="${L('《占线》游玩视频', 'Line Busy playthrough')}"></video>`;
+  v = $('#zxv'); const alive = () => v.isConnected && from === 'file';
+  // 先让浏览器自己播；不行就用 hls.js；再不行换 B 站
+  const byJs = () => {
+    if (!alive()) return; v.onerror = null; v.removeAttribute('src');
+    const start = () => {
+      if (!alive()) return; if (!window.Hls || !Hls.isSupported()) return giveUp();
+      let left = 4; hls = new Hls({ startPosition: want, maxBufferLength: 40 });
+      hls.on(Hls.Events.ERROR, (e, d) => { if (!d.fatal) return; if (!/^manifest/.test(d.details) && left-- > 0) { d.type === Hls.ErrorTypes.MEDIA_ERROR ? hls.recoverMediaError() : hls.startLoad(); } else giveUp(); });
+      hls.loadSource(FILE); hls.attachMedia(v); v.play().catch(() => {});
+    };
+    if (window.Hls) return start();
+    const sc = document.createElement('script'); sc.src = HLS_JS; sc.onload = start; sc.onerror = giveUp; document.head.appendChild(sc);
+  };
+  const giveUp = () => {
+    if (!alive()) return; dropFile(); if (!VID) return;
+    from = 'bili'; note = L('网站自带的视频没加载出来，已换成 B 站。', 'The video on this site did not load, so this is the Bilibili copy.'); drawBar(); playAt(lastT);
+  };
+  v.addEventListener('loadedmetadata', () => { clearTimeout(deadTm); if (Math.abs(v.currentTime - want) > 1) v.currentTime = want; });
+  v.addEventListener('timeupdate', () => {
+    if (v.seeking || !v.currentTime) return; lastT = v.currentTime;
+    let i = 0; CHAPS.forEach((c, k) => { if (c[0] <= lastT + .5) i = k; }); if (i !== chapNow) { chapNow = i; markChap(); }
+  });
+  const slow = () => { clearTimeout(slowTm); slowTm = setTimeout(() => { if (alive() && VID && v.readyState < 3) { note = L('加载慢的话，可以换成 B 站播放。', 'Slow to load? Try the Bilibili copy.'); drawBar(); } }, 8000); };
+  deadTm = setTimeout(giveUp, 20000);   // 20 秒还没有画面信息，就不等了
+  v.addEventListener('waiting', slow); v.addEventListener('playing', () => { clearTimeout(slowTm); if (note) { note = ''; drawBar(); } }); slow();
+  if (v.canPlayType('application/vnd.apple.mpegurl')) { v.onerror = byJs; v.src = FILE; v.play().catch(() => {}); } else byJs();
+}
+function drawBar() {
+  const v = $('#vlink'); v.hidden = !READY; if (!READY) return;
+  const b = (k, zh, en) => `<button type="button" data-from="${k}" aria-pressed="${from === k}">${L(zh, en)}</button>`;
+  v.innerHTML = (FILE && VID && VID.q ? `<span class="src" role="group" aria-label="${L('播放源', 'Video source')}">${b('file', '本站 1080P', 'This site, 1080p')}${b('bili', '哔哩哔哩', 'Bilibili')}</span>` : '')
+    + (VID ? `<a href="${esc(VID.link)}" target="_blank" rel="noopener">${L('在哔哩哔哩打开 ↗', 'Open on Bilibili ↗')}</a>` : '') + `<span class="src-n" role="status">${esc(note)}</span>`;
+  $$('[data-from]', v).forEach(x => x.onclick = () => { if (x.dataset.from === from) return; from = x.dataset.from; note = ''; drawBar(); $(`[data-from="${from}"]`, v).focus(); if (playing) playAt(lastT); });
 }
 function goVideo(t) {
   let i = 0; CHAPS.forEach((c, k) => { if (c[0] <= t + .5) i = k; }); chapNow = i; markChap();
-  VID ? playAt(t) : drawScreen(); $('#s101').querySelector('.frame').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  READY ? playAt(t) : drawScreen(); $('#s101').querySelector('.frame').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 }
 function markChap() { $$('.chap').forEach((b, i) => i === chapNow ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
 function drawChaps() {
   $('#chaps').innerHTML = CHAPS.map((c, i) => `<button type="button" class="chap"><img src="${chapImg(i)}" alt="" loading="lazy" width="480" height="270"><span class="t">${mmss(c[0])}</span><span class="n">${esc(L(c[1], c[2]))}</span></button>`).join('');
-  $$('.chap').forEach((b, i) => b.onclick = () => { chapNow = i; markChap(); VID ? playAt(CHAPS[i][0]) : drawScreen(); });
-  markChap(); const v = $('#vlink'); v.hidden = !VID;
-  if (VID) v.innerHTML = `<a href="${esc(VID.link)}" target="_blank" rel="noopener">${L('在哔哩哔哩打开 ↗', 'Open on Bilibili ↗')}</a>`;
+  $$('.chap').forEach((b, i) => b.onclick = () => { chapNow = i; markChap(); READY ? playAt(CHAPS[i][0]) : drawScreen(); });
+  markChap(); drawBar();
 }
 
 /* ───────── 平面图 ───────── */
@@ -190,7 +232,7 @@ function seek(t) {
   const rm = roomAt(p); $('#runRead').innerHTML = `<b>${mmss(t)}</b>${esc(L(rm, EN[rm] || ''))}　${L(`已走通 ${n} / ${RUN.doors.length} 处`, `${n} of ${RUN.doors.length} ways opened`)}`;
   if (LA) { const x = LA.x(t); LA.hd.setAttribute('x1', x); LA.hd.setAttribute('x2', x); LA.hb.setAttribute('cx', x); if (run.on) { const b = $('#lanes'); if (b.scrollWidth > b.clientWidth) b.scrollLeft = x - b.clientWidth / 2; } }
   const s = $('#lanes'); s.setAttribute('aria-valuenow', Math.round(t)); s.setAttribute('aria-valuetext', mmss(t) + ' ' + L(rm, EN[rm] || ''));
-  const see = $('#runSee'); see.hidden = !VID; if (VID) see.textContent = L('在视频里看 ', 'Watch at ') + mmss(t);
+  const see = $('#runSee'); see.hidden = !READY; if (READY) see.textContent = L('在视频里看 ', 'Watch at ') + mmss(t);
 }
 function runBtn() { const b = $('#runPlay'); b.setAttribute('aria-pressed', run.on); b.innerHTML = run.on ? L('停住', 'Pause') : `<i class="tri" aria-hidden="true"></i>${L('播放', 'Play')}`; }
 function runPlay(on) {
@@ -217,7 +259,7 @@ function drawTable() {
 function tip(ev, html) { const t = $('#tip'); if (!ev) { t.hidden = true; return; } t.innerHTML = html; t.hidden = false; const w = t.offsetWidth, x = Math.min(innerWidth - w - 8, Math.max(8, ev.clientX - w / 2)); t.style.left = x + 'px'; t.style.top = ev.clientY - t.offsetHeight - 14 + 'px'; }
 
 /* ───────── 其余版块 ───────── */
-const at = t => VID ? `<button type="button" class="at" data-t="${t}"><b>${mmss(t)}</b>${L('在视频里看', 'Watch')}</button>` : `<div class="at"><b>${mmss(t)}</b>${L('视频时间', 'in the video')}</div>`;
+const at = t => READY ? `<button type="button" class="at" data-t="${t}"><b>${mmss(t)}</b>${L('在视频里看', 'Watch')}</button>` : `<div class="at"><b>${mmss(t)}</b>${L('视频时间', 'in the video')}</div>`;
 function drawRest() {
   $('#board').innerHTML = NAV.map(n => `<a href="#s${n[0]}" data-s="s${n[0]}"><i class="lampd" aria-hidden="true"></i>${n[0]}<span class="nm">${L(n[1], n[2])}</span></a>`).join('');
   $$('#board a').forEach(a => a.addEventListener('click', () => sound('click')));
@@ -244,7 +286,7 @@ function paint() {
 }
 $('#lang').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; try { localStorage.setItem(LS, lang); } catch (e) {} rule.job = null; for (const k in rule.st) if (rule.st[k] === 'ring') rule.st[k] = ''; const n = Object.keys(NODE).filter(k => NODE[k][0] === rule.pos[0]).sort((a, b) => { const d = k => { const p = m2(...NODE[k]); return Math.hypot(p[1] - rule.pos[1], p[2] - rule.pos[2]); }; return d(a) - d(b); })[0]; rule.at = n; paint(); };
 $('#snd').onclick = e => { sndOn = !sndOn; const b = e.currentTarget; b.setAttribute('aria-pressed', sndOn); b.innerHTML = `<span lang="zh-CN">铃声 ${sndOn ? '开' : '关'}</span><span lang="en">Bell ${sndOn ? 'on' : 'off'}</span>`; if (sndOn) { sound('ring'); setTimeout(() => { if (!Object.values(rule.st).includes('ring')) hush('ring'); }, 1300); } else for (const k in bank) bank[k].pause(); };
-$('#heroPlay').addEventListener('click', () => { if (VID && VID.q) setTimeout(() => playAt(0), 500); });
+$('#heroPlay').addEventListener('click', () => { if (from === 'file' || VID && VID.q) setTimeout(() => playAt(0), 500); });
 $('#runPlay').onclick = () => runPlay(!run.on); $('#runSee').onclick = () => { runPlay(false); goVideo(run.t); };
 { const b = $('#lanes'); let drag = false; const go = e => { const r = b.querySelector('svg').getBoundingClientRect(); seek(LA.inv(e.clientX - r.left)); };
   b.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; drag = true; runPlay(false); b.setPointerCapture(e.pointerId); go(e); }); b.addEventListener('pointermove', e => drag && go(e)); b.addEventListener('pointerup', () => drag = false); b.addEventListener('click', e => { runPlay(false); go(e); });
