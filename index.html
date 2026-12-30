@@ -1,37 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cruise Ship Evacuation · Level Design Case Study</title>
-<meta name="claude:search" content="A bilingual (Chinese/English) level design case study for a third-person action puzzle level set on a cruise ship, built in Unreal Engine 5.8. Visitors watch the playthrough, toggle layers on a top-down level map, read a pacing timeline, drag before/after comparison sliders and try small interactive mechanic demos. Dark charcoal, architectural style with a restrained cyan accent; a game design portfolio page.">
-<meta name="description" content="Single-project level design case study: a third-person action puzzle level built in Unreal Engine 5.8.">
-<meta name="theme-color" content="#0d0f11">
-<link rel="stylesheet" href="css/site.css?v=20261229a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Cruise Ship Evacuation：UE5 第三人称动作解谜关卡案例。一艘邮轮、四层甲板、四种锁、一个动词，终点从开场就看得见。">
+<meta name="theme-color" content="#4a3550">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cruise Ship Evacuation · 关卡设计案例">
+<meta property="og:description" content="UE5 第三人称动作解谜关卡：从封闭舱室一路撤离到船体最高处的停机坪。">
+<meta property="og:image" content="https://yaomingliu05.github.io/assets/img/ship/og.jpg">
+<title>Cruise Ship Evacuation · 关卡设计案例</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1h14l8 8v14l-8 8H9l-8-8V9z' fill='%23f0654a'/%3E%3Cpath d='M10 8h4v6h4V8h4v16h-4v-6h-4v6h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff" href="assets/font/cse-sans.woff" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20261230a">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="topbar" id="topbar">
-  <div class="brand"><span class="brand-name" id="brandName"></span><span class="brand-sep">/</span><span class="brand-proj" id="brandProj"></span></div>
-  <div class="top-actions">
-    <a class="proj-link" id="projLink" href="zhanxian/"></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidenav"><span></span><span></span></button>
-    <button class="lang-btn" id="langBtn" type="button"></button>
-  </div>
+<a class="skip" href="#main">跳到正文 / Skip to content</a>
+<header class="top" id="topbar">
+  <a class="who" href="#top"><b id="brandName"></b><span id="brandProj"></span></a>
+  <nav class="tn"><a id="projLink" href="zhanxian/"></a><button type="button" id="langBtn"></button></nav>
 </header>
-<nav class="sidenav" id="sidenav" aria-label="Sections"></nav>
-<main id="main" tabindex="-1">
-  <noscript><p style="padding:40px">This site needs JavaScript to render its content.</p></noscript>
-</main>
-<footer class="site-foot" id="foot"></footer>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
-  <button class="lb-close" id="lbClose" type="button">×</button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-</div>
-<div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="content/config.js?v=20261229a"></script>
-<script src="content/content.js?v=20261229a"></script>
-<script src="assets/data/tb_map.js?v=20261229a"></script>
-<script src="js/app.js?v=20261229a"></script>
+<aside class="ship" id="ship"></aside>
+<main id="main"></main>
+<footer id="foot"></footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button type="button" id="lbClose" aria-label="关闭 / Close">✕</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+<div class="tip" id="tip" hidden></div>
+<noscript><p style="padding:40px;text-align:center">此页面需要 JavaScript 才能显示。 / This page needs JavaScript.</p></noscript>
+<script src="content/config.js?v=20261230a"></script>
+<script src="content/content.js?v=20261230a"></script>
+<script src="assets/data/tb_map.js?v=20261221"></script>
+<script src="js/app.js?v=20261230a"></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+CSE Sans is a renamed subset (weight 900) of Noto Sans SC.
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The license is available with a FAQ at: https://openfontlicense.org

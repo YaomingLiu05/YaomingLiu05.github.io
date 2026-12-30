@@ -21,20 +21,15 @@ window.SITE_CONFIG = {
     github: ''
   },
 
-  /* Full Playthrough video
-   * type: 'none' | 'file' | 'youtube' | 'bilibili'
-   *   file      src = 'assets/video/playthrough.mp4' (H.264 MP4 recommended; place the file in assets/video/)
-   *   youtube   src = video ID, e.g. 'dQw4w9WgXcQ'
-   *   bilibili  src = BV ID, e.g. 'BV1xx411c7mD'
-   * YouTube is unreachable in mainland China: Bilibili is recommended for the Chinese version, and can be set separately via srcZh.
+  /* Full playthrough video. Two sources, switchable under the player:
+   *   hls    the 1080p copy on this site (default). Segments live in _artifact/hls3 and are copied by tools/build_deploy.py
+   *   src    local single-file copy, only used when the segments are missing (local preview)
+   *   bili   Bilibili BV ID: the backup source, used automatically when the site copy does not load
    */
   video: {
-    type: 'file',
-    src: 'assets/video/walkthrough_cn.mp4',   // 1080p web encode of Portfolio_Video/Cruise_Level_Design_Walkthrough_CN.mp4
-    typeZh: 'bilibili',   // Chinese page plays the Bilibili copy
-    srcZh: 'BV1x4UkzvETH',   // Bilibili BV ID; leave empty to make the Chinese page use the self-hosted video below
-    // English page keeps the self-hosted video (it has English CC subtitles); on GitHub Pages it streams the HLS segments
-    hls: 'assets/video/hls/index.m3u8',   // fallback when the mp4 is not deployed (hosts with a per-file size limit): HLS segments
+    hls: 'assets/video/hls/index.m3u8',
+    src: 'assets/video/walkthrough_cn.mp4',
+    bili: 'BV1x4UkzvETH',
     subtitlesEn: 'assets/video/walkthrough_en.vtt?v=3',   // English subtitles (CC); Chinese ones are burned in
     poster: 'assets/img/vf/poster.jpg',
     // Chapter timestamps (seconds) = the chapter titles shown top-right in the video
@@ -65,5 +60,5 @@ window.SITE_CONFIG = {
     en: 'Playable end-to-end whitebox, in active iteration'
   },
   year: '2026',
-  lastUpdated: '2026-12-22'
+  lastUpdated: '2026-12-29'
 };
